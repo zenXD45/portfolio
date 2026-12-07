@@ -8,10 +8,15 @@ import Journey from "./components/Journey.jsx";
 import Skills from "./components/Skills.jsx";
 import Contact from "./components/Contact.jsx";
 import SocialRail from "./components/SocialRail.jsx";
+import SectionTransition from "./components/SectionTransition.jsx";
 import { initTilt } from "./lib/tilt.js";
+import { initSmoothScroll } from "./lib/smoothScroll.js";
+import { initSectionReveals } from "./lib/sectionReveal.js";
 
 export default function App() {
   useEffect(() => initTilt(), []);
+  useEffect(() => initSmoothScroll(), []);
+  useEffect(() => initSectionReveals(), []);
 
   return (
     <div className="relative min-h-screen bg-bg text-ink">
@@ -20,10 +25,15 @@ export default function App() {
       <main>
         <Hero />
         <Marquee />
+        <SectionTransition />
         <About />
+        <SectionTransition />
         <Projects />
+        <SectionTransition />
         <Journey />
+        <SectionTransition />
         <Skills />
+        <SectionTransition />
         <Contact />
       </main>
       <div

@@ -2,8 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { List, X, DownloadSimple } from "@phosphor-icons/react";
 import { gsap, ScrollTrigger } from "../lib/gsap.js";
 import { handleNavLink } from "../lib/glaze.js";
+import { resumeUrl } from "../data/resume.js";
 
 const links = [
+  { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
   { label: "Journey", href: "#journey" },
   { label: "Skills", href: "#skills" },
@@ -32,6 +34,8 @@ function Monogram() {
 export default function Nav() {
   const barRef = useRef();
   const navRef = useRef();
+  const suppressHideUntil = useRef(performance.now() + 1500);
+  const userScrolled = useRef(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
 
@@ -67,6 +71,14 @@ export default function Nav() {
         onUpdate: (self) => {
           const y = self.scroll();
           const goingDown = y > last && y > 140;
+          if (
+            performance.now() < suppressHideUntil.current ||
+            !userScrolled.current
+          ) {
+            navRef.current.style.transform = "translateY(0)";
+            last = y;
+            return;
+          }
           if (!open) {
             navRef.current.style.transform = goingDown
               ? "translateY(calc(-100% - 1.5rem))"
@@ -80,7 +92,27 @@ export default function Nav() {
   }, [open]);
 
   useEffect(() => {
-    const sections = ["#work", "#journey", "#skills", "#contact"]
+    const markUserScroll = () => {
+      userScrolled.current = true;
+    };
+    window.addEventListener("wheel", markUserScroll, {
+      passive: true,
+      once: true,
+    });
+    window.addEventListener("touchmove", markUserScroll, {
+      passive: true,
+      once: true,
+    });
+    window.addEventListener("keydown", markUserScroll, { once: true });
+    return () => {
+      window.removeEventListener("wheel", markUserScroll);
+      window.removeEventListener("touchmove", markUserScroll);
+      window.removeEventListener("keydown", markUserScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sections = ["#about", "#work", "#journey", "#skills", "#contact"]
       .map((h) => document.querySelector(h))
       .filter(Boolean);
     const io = new IntersectionObserver(
@@ -97,6 +129,8 @@ export default function Nav() {
 
   const onNavClick = (e, href) => {
     setOpen(false);
+    suppressHideUntil.current = performance.now() + 1800;
+    if (navRef.current) navRef.current.style.transform = "translateY(0)";
     handleNavLink(e, href);
   };
 
@@ -137,7 +171,7 @@ export default function Nav() {
                 </a>
               ))}
               <a
-                href="/resume.pdf"
+                href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ml-2 flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:text-ink"
@@ -193,7 +227,7 @@ export default function Nav() {
               </a>
             ))}
             <a
-              href="/resume.pdf"
+              href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GithubLogo, LinkedinLogo, EnvelopeSimple } from "@phosphor-icons/react";
 import { profile } from "../data/resume.js";
 
@@ -9,15 +9,31 @@ const links = [
 ];
 
 export default function SocialRail() {
-  const [pinned, setPinned] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const visibleSections = useRef(new Set());
 
   useEffect(() => {
-    const work = document.getElementById("work");
-    if (!work || typeof IntersectionObserver === "undefined") return undefined;
-    const io = new IntersectionObserver(([entry]) => setPinned(entry.isIntersecting), {
-      threshold: 0.04,
-    });
-    io.observe(work);
+    if (typeof IntersectionObserver === "undefined") return undefined;
+    const targets = ["work", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (!targets.length) return undefined;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleSections.current.add(entry.target.id);
+          } else {
+            visibleSections.current.delete(entry.target.id);
+          }
+        });
+        setHidden(visibleSections.current.size > 0);
+      },
+      { threshold: 0.04 },
+    );
+
+    targets.forEach((target) => io.observe(target));
     return () => io.disconnect();
   }, []);
 
@@ -25,7 +41,7 @@ export default function SocialRail() {
     <aside
       aria-label="Social links"
       className={`fixed top-1/2 right-5 z-40 hidden -translate-y-1/2 flex-col gap-3 transition-opacity duration-300 ease-out-quint xl:flex motion-reduce:transition-none ${
-        pinned ? "pointer-events-none opacity-0" : "opacity-100"
+        hidden ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
       {links.map(({ label, href, Icon, external }) => (

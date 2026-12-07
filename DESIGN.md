@@ -1,66 +1,59 @@
-# DESIGN.md — Hybrid: soft-touch + glass + minimal + liquid glass
+# DESIGN.md — Signal core
 
-Design read: near-white air, oversized Sora type, monochrome ink accent (no chroma), frosted glass punctuation, refined soft-touch (neumorphic) tiles and pressed grooves — with a liquid-glaze page transition. Built against the surface brief at `.impeccable/surfaces/src-app-jsx.md` and `PRODUCT.md`. Inspiration: Auraz (glaze sweep), glassFolio (frosted panels, social rail).
+A light, editorial instrument panel built around one dark object: a faceted chrome core that assembles on load, follows the pointer and turns as the page scrolls. The core is the memorable thing. Everything around it stays quiet: oversized Sora, hairline structure, glass only where it does a job, and dark "product panels" that show how FlowBoard and Cipher actually behave.
 
 ## Tokens (`src/index.css`, Tailwind v4 `@theme`)
 
 | Token | Value | Role |
 |---|---|---|
 | `bg` | `#f5f6f8` | Page ground — near-white, cool |
-| `ink` | `#17191e` | Headings + primary text |
+| `ink` | `#17191e` | Headings, primary text, core graphite |
 | `muted` | `#5c6370` | Body copy |
-| `faint` | `#626a78` | Labels, chips, metadata (≥4.9:1 on bg and chip tint) |
-| `line` | `rgba(23,25,30,0.08)` | Hairline borders |
-| `accent` | `#17191e` | Ink accent — buttons, progress fills, dots, ping (monochrome) |
-| `accent-deep` | `#000000` | Accent as text (org names, asterisks, hover states) |
-| `shadow-soft/-soft-sm/-soft-in` | dual low-contrast shadows (`#aec0cd` / white) | Soft-touch raised / pressed |
+| `faint` | `#626a78` | Metadata, captions (≥5:1 on bg) |
+| `line` | `rgba(23,25,30,0.08)` | Hairline structure |
+| `accent` | `#17191e` | Buttons, progress, dots (monochrome) |
+| `signal` | `#8ea9ff` | Scene rim light and live nodes only — never UI text |
+| `shadow-soft` | dual low-contrast shadows | Glass lift, pressed tracks |
 
 ## Surfaces
 
-- **Glass** (`.glass`): white 135° gradient 72%→42%, `backdrop-blur(22px) saturate(1.6)`, inset specular highlights, soft dual shadow. Punctuation only: nav pill, hero Now card + secondary button, mobile menu, social rail circles, contact card. `.glass-soft` is the lighter button variant.
-- **Slab** (`.slab`): frosted glass sitting on the page with soft-touch shadow; hover lifts 2px with deeper shadow (pointer-fine gated). Project cards, skills cards.
-- **Neu-raise** (`.neu-raise`): refined soft-touch tile (145° `#f8f9fb→#eef1f5` + `shadow-soft`). About stat tiles, journey dots.
-- **Chip** (`.chip`): pressed inset-soft pill, mono; hover tints a neutral gray with soft inset. Skill chips.
-- **Track-press** (`.track-press`): pressed groove; scroll progress tracks (nav bar, projects, journey, Now card).
-- **Card** (`.card`): flat white/75 + 1px hairline + micro shadow; hover lifts 2px. Minimal fallback surface.
-- **No aurora, no decorative color gradients** — light and material carry the page. Only material-neutral gradients remain (white glass fills, black button, neutral glaze).
-- **Liquid sheen**: `.btn-primary` / `.glass-btn` carry a skewed white gradient sweep (`::after`) that crosses on hover.
-
-## Buttons
-
-- Primary: black 180° gradient, white text, inner top highlight, dark drop shadow; hover lifts + sheen; active scale(0.97).
-- Secondary: glass pill (`.glass-btn .glass-soft`) with hairline white ring.
-- No bordered buttons anywhere.
+- **Hairlines, not cards.** About, Journey and Skills are separated with rules and whitespace. Their stat and tag groups use border-only grids. No neumorphic tiles.
+- **Glass** (`.glass` / `.glass-soft`): nav pill, mobile menu, hero annotations, contact chips. White 135° gradient, `backdrop-blur(22px) saturate(1.6)`, inset specular line.
+- **Slab** (`.slab`): only the work cards. Frosted white with hairline and soft shadow; hover lift on pointer-fine.
+- **Product captures**: real FlowBoard and Cipher screenshots in light frames. FlowBoard is a tabbed 16:9 capture board (Workspace / Board / Sign in) with keyboard tabs. Cipher is a warm-cream capture board: the real workspace above, the real "Invite someone" modal below, with a short invite-flow note. No fabricated dark UI; screenshots are decorative where marked.
+- **Signal core**: dark chrome shards around a cool inner core, three orbit rings with live nodes, hatched floor ring. The object is art, not a diagram.
 
 ## Type
 
-- **Sora** (self-hosted variable 300–800) for everything human; hero H1 `clamp(3.6rem, 11vw, 7.8rem)` weight 800, two-line masked reveal, tracking tight.
-- **JetBrains Mono** 400/500 for `.label` (11px / 0.22em / uppercase), dates, stats, chips, footer meta.
+- **Sora** (self-hosted variable 300–800) for all human text. Hero H1 `clamp(3.9rem, 8.6vw, 7.9rem)` weight 800, `-0.055em`; section H2s `clamp(2.6rem, 4.4vw, 4.6rem)` weight 700; body 18px / 1.75.
+- **JetBrains Mono** 400/500 for dates, coordinates, diagram data, tags and small captions. Sentence case, no tracked-out all-caps eyebrows.
+- Line lengths stay under ~80 characters; the hero copy is capped at 34rem.
 
 ## Sections
 
-- **Nav**: floating glass pill (max-w 1080), monogram PM all-ink, track-press progress line at pill bottom; active-section white pill (IntersectionObserver); hides on scroll-down, returns on scroll-up; mobile menu is a glass panel; links use the glaze transition.
-- **SocialRail**: fixed right (xl+), three glass circles (GitHub, LinkedIn, Mail).
-- **Hero**: meta row (ping dot + "Open to internships", mono location + coordinates), two-line masked Sora H1, 16px accent rule (scaleX draw), text-balanced sub, primary + glass CTAs, glass **Now card** (Building / Focus / Based rows + track-press progress; GSAP float yoyo 2.8s + quickTo pointer tilt, perspective 1000px, `pointer:fine` gated), mono SCROLL cue with animated gradient tick. **No 3D, no aurora.**
-- **Marquee**: hairline-bordered band, mono faint items, ink asterisks; timeScale pause on hover.
-- **About**: neu-raise stat tiles under hairline.
-- **Projects**: pinned horizontal scroll (scrubbed track-press progress); slab cards, ink-dot highlights; vertical stack under reduced motion.
-- **Journey**: 5px track-press groove + scrubbed ink fill; neu-raise dots with ink centers; org = accent-deep.
-- **Skills**: 4 slab cards, mono group labels with ink dot, pressed chips.
-- **Contact**: glass card on clean ground (no aurora); black primary + glass socials; hairline footer ("React · GSAP · Tailwind").
+- **Nav**: floating glass pill, monogram + name, About / Work / Journey / Skills, Résumé, Contact. Hide-on-scroll-down, return on scroll-up. Track-press progress line at the pill bottom. Active link gets a white pill.
+- **Social rail**: fixed glass circles on xl+; hides while Work or Contact is on screen.
+- **Hero**: status pill, `Parag / Manwal` mask reveal, rule, sub, primary/secondary CTAs + résumé link, compact "currently building" row. Right column is the 3D stage with two glass annotations. Dot field masked toward the stage; soft cool bloom behind it. Faint parallax separates copy and stage on scroll.
+- **Marquee**: hairline band, sentence-case stack list, velocity-reactive timeScale (inverts on scroll-up), pauses on hover.
+- **About**: "I build for the moment several people are in the room." + specific edge-case copy + 2×2 hairline fact grid.
+- **Work**: pinned horizontal track from 1280px (vertical stack below). A title block, two 72vw cards with light product captures, and a light GitHub end card with an oversized ghost glyph and black CTA. Scrub-linked progress line. Cards clear the floating nav.
+- **Section bridges**: five 112px transition bands, each with a scroll-drawn hairline and a small asterisk medallion. Non-pinned sections additionally wipe in from the left with a soft 20% mask feather.
+- **Journey**: sticky heading left, hairline timeline right, scrubbed ink line, sequential entries (dates are real sequence data).
+- **Skills**: borderless two-column group grid with outline tags.
+- **Contact**: open-to-work pill, oversized closing statement, email rule, primary email action + glass social circles, résumé link. Social rail hides here.
+- **Footer**: monogram metadata in mono, no decorative sign-off.
 
 ## Motion
 
-GSAP: hero line-mask stagger (0.12s), nav drop-in on load (header y −40 → 0), SplitText section reveals, projects pin+scrub, journey line scrub, marquee loop, nav hide/show, Now card float + tilt, glaze page transition (`src/lib/glaze.js`: sweep-in 0.45s power3.inOut → instant scroll under cover → sweep-out 0.55s).
-
-Interactions (pointer-fine + reduced-motion gated):
-- **Cursor**: single custom SVG arrow (ink `#17191e` fill, white hairline stroke so it reads on the black buttons) on `html`/`body` and interactive elements with native fallbacks; no JS cursor layer (removed), touch unaffected.
-- **Magnetic buttons** (`useMagnetic`): View work / Get in touch / View GitHub / Email me pull toward the pointer (0.34–0.38 factor, scale 1.03), elastic snap-back on leave, press scale 0.96 — press feedback handled in GSAP since inline transforms own the element.
-- **Tilt + spotlight** (`data-tilt`, `src/lib/tilt.js`): project/skills/contact cards and About stat tiles rotate ≤6° toward the pointer (CSS vars + 0.3s ease-out-quint) with a pointer-following white specular `radial-gradient` (`mix-blend-mode: overlay`); GSAP reveals on those cards end with `clearProps` so the CSS transform isn't shadowed by leftover inline styles.
-- **Velocity marquee**: scroll delta feeds the loop's `timeScale` (clamped −2…5, smoothed per frame, decays to 1) — fling down to sprint, scroll up to reverse; hover still pauses.
-
-CSS: ping pulse, sheen sweeps, button press, slab hover lift, scroll-cue tick — all `prefers-reduced-motion` guarded (glaze sheet display:none, cue/ping frozen, tilt transform/spotlight disabled, cursor unmounts).
+- **Lenis** (`src/lib/smoothScroll.js`): window scroll, `autoRaf:false` driven by GSAP's ticker; ScrollTrigger updated from `lenis.on('scroll')`; lag smoothing off. Nav glaze transitions stop Lenis, jump under the sheet, then restart.
+- **GSAP/ScrollTrigger**: one orchestrated hero load sequence; SplitHeading reveals; hero parallax; marquee loop; pinned work track; journey line scrub; scroll-drawn section bridges; masked section reveal wipes (About, Journey, Skills, Contact).
+- **3D** (`SignalCore`): lazy-loaded Three.js chunk. 80 shards (20 on phones) assemble from an exploded state, float, and respond to pointer and scroll; rings orbit at different rates; the core breathes. Scene stops when offscreen; DPR capped at 2 (1.5 on small screens). RoomEnvironment gives the chrome real reflections. Static SVG core fallback while the chunk loads, and for reduced motion / no WebGL.
+- **Pointer detail**: magnetic CTAs, tilt + spotlight on cards, custom arrow cursor. All pointer-fine and reduced-motion gated.
+- **Reduced motion**: no Lenis, no WebGL, no mask reveals or scroll scrubs; projects become a vertical list; marquee becomes a wrapped list; glass/3D fallbacks stay static.
 
 ## Accessibility
 
-Every text pairing ≥4.5:1 (faint re-tuned after Lighthouse caught 4.38); focus ring 2px accent-deep offset 3px; keyboard nav; Lighthouse snapshot mobile 100/100/100/100 (a11y/BP/SEO/agentic).
+- Text pairs ≥4.5:1 (`faint` re-tuned to 5:1). Mock data is decorative and hidden from AT.
+- Visible keyboard focus (`2px` ink outline, 3px offset); keyboard-operable nav and mobile menu.
+- Canvas is `aria-hidden`; all meaning lives in DOM text.
+- Single light theme; no color-only state.

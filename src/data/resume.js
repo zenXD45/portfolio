@@ -1,3 +1,5 @@
+export const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
+
 export const profile = {
   name: "Parag Manwal",
   role: "Full-Stack Developer",

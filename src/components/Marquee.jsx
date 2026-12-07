@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { Asterisk } from "@phosphor-icons/react";
+import { Plus } from "@phosphor-icons/react";
 import { gsap } from "../lib/gsap.js";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion.js";
 import { marqueeItems } from "../data/resume.js";
@@ -11,11 +11,13 @@ function Row({ hidden }) {
       aria-hidden={hidden ? "true" : undefined}
     >
       {marqueeItems.map((item) => (
-        <span key={item} className="flex items-center gap-10 pr-10">
-          <span className="label whitespace-nowrap text-faint">{item}</span>
-          <Asterisk
-            size={13}
-            className="text-accent-deep"
+        <span key={item} className="flex items-center gap-8 pr-8">
+          <span className="whitespace-nowrap font-mono text-[12px] tracking-[0.015em] text-muted">
+            {item}
+          </span>
+          <Plus
+            size={11}
+            className="text-ink/30"
             weight="bold"
             aria-hidden="true"
           />
@@ -40,7 +42,7 @@ export default function Marquee() {
     const ctx = gsap.context(() => {
       tween = gsap.to(track.current, {
         xPercent: -50,
-        duration: 60,
+        duration: 70,
         ease: "none",
         repeat: -1,
       });
@@ -60,10 +62,8 @@ export default function Marquee() {
         const y = window.scrollY;
         const dy = y - lastY;
         lastY = y;
-        const target = hovered
-          ? 0
-          : gsap.utils.clamp(-2, 5, 1 + dy * 0.05);
-        timeScale += (target - timeScale) * 0.07;
+        const target = hovered ? 0 : gsap.utils.clamp(-2.2, 5.5, 1 + dy * 0.055);
+        timeScale += (target - timeScale) * 0.08;
         tween.timeScale(timeScale);
       };
       gsap.ticker.add(tick);
@@ -84,11 +84,11 @@ export default function Marquee() {
     <section
       ref={section}
       aria-label="Technology stack"
-      className="overflow-hidden border-y border-line py-5"
+      className="overflow-hidden border-y border-line py-6"
     >
       <div
         ref={track}
-        className={reduced ? "flex flex-wrap gap-x-10 gap-y-3 px-6" : "flex w-max"}
+        className={reduced ? "flex flex-wrap gap-x-8 gap-y-3 px-6" : "flex w-max"}
       >
         <Row />
         {!reduced && <Row hidden />}

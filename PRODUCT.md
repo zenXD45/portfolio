@@ -10,8 +10,10 @@
 
 ## Constraints
 
-- Stack: React 19 + Vite + Tailwind v4 + GSAP (+SplitText/ScrollTrigger), Phosphor icons only. No 3D/WebGL.
-- Self-hosted fonts only (Sora variable + JetBrains Mono), no third-party font hosts. No decorative color gradients or aurora orbs (explicit direction).
-- Reduced-motion: all reveals/pins degrade to static; marquee becomes wrapped list.
+- Stack: React 19 + Vite + Tailwind v4 + GSAP (+SplitText/ScrollTrigger) + Three.js + Lenis + Phosphor icons only. Self-hosted fonts only (Sora variable + JetBrains Mono), no third-party font hosts.
+- The 3D signal core is the one bold visual move: dark graphite shards, cool signal light, glass annotations, real-time and encryption cues. Keep the rest of the page quiet and editorial; no aurora or decorative colour gradients in the UI. Section boundaries are marked with animated hairline bridges and a soft reveal wipe, not hard cuts.
+- Single light theme. Dark graphite appears only inside the hero core; product visuals are the real app screenshots. The black GitHub CTA is a button, not a card.
+- Reduced-motion: no Lenis smoothing, no WebGL (static SVG core), no reveals/pins/scrubs; marquee becomes a wrapped list and projects become a vertical stack.
 - WCAG AA contrast on all text; visible focus rings; keyboard-operable nav/menu.
-- Single light theme (world is a light frosted/soft-touch surface — dark mode out of world scope).
+- 3D is lazy-loaded and pauses offscreen; DPR capped at 2 (1.5 on small screens); no essential meaning depends on the canvas.
+- Horizontal work track only at ≥1280px; vertical cards below that. Nav content clears the floating header. No horizontal page overflow at any breakpoint.
